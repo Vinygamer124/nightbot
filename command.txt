@@ -1,0 +1,1 @@
+$(eval d=$(urlfetch json https://raw.githubusercontent.com/TÊN/REPO/main/ny/all2.json);q=" "+`$(querystring)`.toLowerCase().replace(/[^a-z]+/g," ").trim()+" ";k=Object.keys(d).filter(n=>n[2]?q.includes(" "+n+" "):q==" "+n+" ").sort((a,b)=>b.length-a.length)[0];m=d[k];if(m){s=(m[0]-Date.now()/6e4)|0;s>0?`${m[1]} ⏳ ${s/1440|0}d ${s/60%24|0}h ${s%60}m`:m[2]}else"!ny japan")
