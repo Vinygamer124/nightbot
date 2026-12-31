@@ -4,7 +4,7 @@ const { State } = require('country-state-city');
 const tzlookup = require('tz-lookup');
 
 // Thứ tự ưu tiên khi trùng tên. Thêm mã nước vào đây nếu muốn.
-const COUNTRIES = ['US','CA','AU','BR','MX','RU','ID','CN','IN','VN','JP','KR','PH','MY','TH','DE','GB','FR','ES','IT','AR','PK'];
+const COUNTRIES = ['US','CA','AU'];
 const FILE = 'ny/all2.json', LIST = 'ny/generated.json';
 
 const norm = s => s.toLowerCase().replace(/đ/g,'d').normalize('NFD').replace(/\p{M}/gu,'').replace(/[^a-z]+/g,' ').trim();
