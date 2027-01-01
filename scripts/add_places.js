@@ -9,9 +9,9 @@ const FILE = 'ny/all2.json', LIST = 'ny/generated.json';
 
 const norm = s => s.toLowerCase().replace(/đ/g,'d').normalize('NFD').replace(/\p{M}/gu,'').replace(/[^a-z]+/g,' ').trim();
 
-// Số phút (epoch) của 00:00 ngày 1/1/2027 theo múi giờ zone
+// Số phút (epoch) của 00:00 ngày 1/1/2028 theo múi giờ zone
 function midnight(zone) {
-  const utc = Date.UTC(2027, 0, 1);
+  const utc = Date.UTC(2028, 0, 1);
   const p = Object.fromEntries(new Intl.DateTimeFormat('en-US', { timeZone: zone, hourCycle: 'h23',
     year:'numeric', month:'numeric', day:'numeric', hour:'numeric', minute:'numeric' })
     .formatToParts(new Date(utc)).map(x => [x.type, +x.value]));
@@ -33,7 +33,7 @@ for (const cc of COUNTRIES) {
     const short = name.replace(/ (province|state|oblast|krai|region|prefecture|republic)$/, '');
     for (const k of new Set([name, short])) {
       if (k.length < 3 || data[k]) continue;
-      data[k] = [time, `${flag} (${label}) Until 2027:`, `${flag} Happy New Year! 🎆`, 0, ['d','h','m']];
+      data[k] = [time, `${flag} (${label}) Until 2028:`, `${flag} Happy New Year! 🎆`, 0, ['d','h','m']];
       added.push(k);
     }
   }
